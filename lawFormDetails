@@ -1,0 +1,331 @@
+import React, { useState } from "react";
+import {
+  Box,
+  Button,
+  Typography,
+  Card,
+  CardContent,
+  Avatar,
+  IconButton,
+  useTheme,
+} from "@mui/material";
+import StarIcon from "@mui/icons-material/Star";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import lawyerBanner from "../../../../assets/images/userprofile/law.jpg";
+import { useNavigate } from "react-router-dom";
+
+const testimonials = [
+  {
+    text: "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”",
+    name: "Mark Jones",
+    image: "https://randomuser.me/api/portraits/men/45.jpg",
+  },
+  {
+    text: "“Nuwan handled my property dispute professionally. Highly recommended for real estate matters!”",
+    name: "Samantha Perera",
+    image: "https://randomuser.me/api/portraits/women/50.jpg",
+  },
+  {
+    text: "“Very responsive and knowledgeable lawyer. Helped me with company registration.”",
+    name: "Kevin Silva",
+    image: "https://randomuser.me/api/portraits/men/30.jpg",
+  },
+  {
+    text: "“Excellent service and clear communication throughout the process.”",
+    name: "Ishara Fernando",
+    image: "https://randomuser.me/api/portraits/women/33.jpg",
+  },
+];
+
+const LawyerPublicProfile: React.FC = () => {
+  const navigate = useNavigate();
+  const theme = useTheme(); // use theme for colors
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) =>
+      prev === 0 ? testimonials.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) =>
+      prev === testimonials.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  return (
+    <Box sx={{ backgroundColor: "#fff", pb: 6 }}>
+      {/* Back Button */}
+      <Box
+        display="flex"
+        alignItems="center"
+        gap={1}
+        sx={{ mt: 2, ml: 2, cursor: "pointer" }}
+        onClick={() => navigate(-1)}
+      >
+        <ArrowBackIcon fontSize="small" />
+        <Typography variant="body2">Back to plan</Typography>
+      </Box>
+
+      {/* Lawyer Name */}
+      <Typography variant="h5" fontWeight="600" sx={{ mt: 2, ml: 3 }}>
+        Nuwan Perera, Attorney-at-Law
+      </Typography>
+
+      {/* Banner Image */}
+      <Box
+        component="img"
+        src={lawyerBanner}
+        alt="Lawyer Banner"
+        sx={{
+          width: "90%",
+          height: 300,
+          objectFit: "cover",
+          borderRadius: 2,
+          display: "block",
+          mx: "auto",
+          mt: 2,
+        }}
+      />
+
+      {/* Firm Info + Rating */}
+      <Box
+        sx={{
+          width: "90%",
+          mx: "auto",
+          mt: 2,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          flexWrap: "wrap",
+          gap: 1,
+        }}
+      >
+        {/* Firm Name + Address */}
+        <Box>
+          <Typography variant="subtitle1" fontWeight={500}>
+            Perera & Associates – Attorneys-at-Law
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            No. 45/3, Galle Road,
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Colombo 03,
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Sri Lanka
+          </Typography>
+        </Box>
+
+        {/* Rating */}
+        <Box display="flex" alignItems="center" gap={0.5} sx={{ mt: 0.5 }}>
+          <StarIcon sx={{ color: "#f5b301" }} />
+          <Typography variant="body2">4.8 (130 Reviews)</Typography>
+        </Box>
+      </Box>
+
+      {/* Firm Description + Inquiry Button */}
+      <Box
+        sx={{
+          width: "90%",
+          mx: "auto",
+          mt: 2,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 2,
+        }}
+      >
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ lineHeight: 1.6, flex: 1 }}
+        >
+          Perera & Associates is a Colombo-based law firm specializing in
+          corporate and real estate law. With over 15 years of experience, we
+          provide trusted legal guidance for both local and international
+          clients. Our mission is to simplify complex legal matters with clarity
+          and integrity.
+        </Typography>
+
+        {/* Updated Button Color from Theme */}
+        <Button
+          variant="contained"
+          sx={{
+            backgroundColor: theme.palette.primary.main, // changed to theme blue
+            textTransform: "none",
+            borderRadius: "20px",
+            px: 3,
+            height: 40,
+            "&:hover": { backgroundColor: theme.palette.primary.dark },
+          }}
+        >
+          Make an Inquiry
+        </Button>
+      </Box>
+
+      {/* Sections */}
+      <Box sx={{ width: "90%", mx: "auto", mt: 4 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: 3,
+          }}
+        >
+          {/* Specializations */}
+          <Box sx={{ flex: 1 }}>
+            <Typography variant="h5" fontWeight="700" sx={{ mb: 1 }}>
+              Specializations
+            </Typography>
+            {[
+              "Corporate Law",
+              "Real Estate",
+              "Immigration",
+              "Family Law",
+              "Employment Law",
+            ].map((item, index) => (
+              <Typography
+                key={index}
+                variant="body1"
+                sx={{ mb: 0.7, color: "#555" }}
+              >
+                • {item}
+              </Typography>
+            ))}
+          </Box>
+
+          {/* Services Offered */}
+          <Box sx={{ flex: 1 }}>
+            <Typography variant="h5" fontWeight="700" sx={{ mb: 1 }}>
+              Services Offered
+            </Typography>
+            {[
+              "Contract drafting & review",
+              "Company registration and compliance",
+              "Property transactions",
+              "Visa & immigration support",
+              "Court representation",
+            ].map((item, index) => (
+              <Typography
+                key={index}
+                variant="body1"
+                sx={{ mb: 0.7, color: "#555" }}
+              >
+                • {item}
+              </Typography>
+            ))}
+          </Box>
+
+          {/* Credentials */}
+          <Box sx={{ flex: 1 }}>
+            <Typography variant="h5" fontWeight="700" sx={{ mb: 1 }}>
+              Credentials
+            </Typography>
+            {[
+              "Licensed Attorney-at-Law, Supreme Court of Sri Lanka",
+              "Member, Bar Association of Sri Lanka",
+              "LLB (University of Colombo)",
+            ].map((item, index) => (
+              <Typography
+                key={index}
+                variant="body1"
+                sx={{ mb: 0.7, color: "#555" }}
+              >
+                • {item}
+              </Typography>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Testimonial Section */}
+      <Box
+        sx={{
+          width: "80%",
+          mx: "auto",
+          mt: 6,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          position: "relative",
+        }}
+      >
+        {/* Left Arrow */}
+        <IconButton
+          onClick={handlePrev}
+          sx={{
+            position: "absolute",
+            left: -10,
+            backgroundColor: "#fff",
+            boxShadow: 2,
+            "&:hover": { backgroundColor: "#f0f0f0" },
+          }}
+        >
+          <ArrowBackIosNewIcon sx={{ color: "#333" }} />
+        </IconButton>
+
+        {/* Testimonial Card */}
+        <Card
+          sx={{
+            borderRadius: "20px",
+            boxShadow: 3,
+            p: 3,
+            maxWidth: 600,
+            textAlign: "center",
+            transition: "all 0.5s ease",
+          }}
+        >
+          <CardContent>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ lineHeight: 1.6 }}
+            >
+              {testimonials[currentIndex].text}
+            </Typography>
+
+            <Box
+              display="flex"
+              flexDirection="column"
+              alignItems="center"
+              mt={2}
+            >
+              <Avatar
+                src={testimonials[currentIndex].image}
+                sx={{ width: 56, height: 56, mb: 1 }}
+              />
+              {/* Updated Name Color to Theme Primary */}
+              <Typography
+                variant="subtitle2"
+                sx={{ color: theme.palette.primary.main }}
+              >
+                {testimonials[currentIndex].name}
+              </Typography>
+            </Box>
+          </CardContent>
+        </Card>
+
+        {/* Right Arrow */}
+        <IconButton
+          onClick={handleNext}
+          sx={{
+            position: "absolute",
+            right: -10,
+            backgroundColor: "#fff",
+            boxShadow: 2,
+            "&:hover": { backgroundColor: "#f0f0f0" },
+          }}
+        >
+          <ArrowForwardIosIcon sx={{ color: "#333" }} />
+        </IconButton>
+      </Box>
+    </Box>
+  );
+};
+
+export default LawyerPublicProfile;
